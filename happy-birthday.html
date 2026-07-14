@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>สุขสันต์วันเกิด 🎂</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Kanit:wght@300;400;500;600&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    min-height: 100%;
+    font-family: 'Kanit', sans-serif;
+  }
+
+  body {
+    background: linear-gradient(160deg, #FFE8D6 0%, #FFD3B0 35%, #FFB199 70%, #F79489 100%);
+    background-size: 200% 200%;
+    animation: gradientShift 12s ease-in-out infinite;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    min-height: 100vh;
+    padding: 16px;
+    overflow-x: hidden;
+  }
+
+  @keyframes gradientShift {
+    0%, 100% { background-position: 0% 30%; }
+    50% { background-position: 100% 70%; }
+  }
+
+  .step-radio {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    pointer-events: none;
+  }
+
+  /* floating soft shapes background */
+  .bg-shape {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(2px);
+    opacity: 0.5;
+    animation: drift 14s ease-in-out infinite;
+    pointer-events: none;
+  }
+  .bg-shape:nth-child(1){ width:120px; height:120px; background:#FFF3D6; top:8%; left:10%; animation-delay:0s; }
+  .bg-shape:nth-child(2){ width:70px; height:70px; background:#FFCBA4; top:70%; left:6%; animation-delay:2s; }
+  .bg-shape:nth-child(3){ width:90px; height:90px; background:#FFE1C6; top:15%; right:8%; animation-delay:4s; }
+  .bg-shape:nth-child(4){ width:50px; height:50px; background:#FFB199; bottom:10%; right:14%; animation-delay:1s; }
+  .bg-shape:nth-child(5){ width:40px; height:40px; background:#FFF3D6; bottom:20%; left:40%; animation-delay:3s; }
+
+  @keyframes drift {
+    0%, 100% { transform: translateY(0px) translateX(0px) rotate(0deg); }
+    50% { transform: translateY(-22px) translateX(12px) rotate(8deg); }
+  }
+
+  /* sparkles drifting across whole page */
+  .sparkle {
+    position: fixed;
+    font-size: 14px;
+    opacity: 0;
+    pointer-events: none;
+    animation: sparkleFloat 6s ease-in-out infinite;
+    filter: drop-shadow(0 0 4px rgba(255,255,255,0.8));
+  }
+  .sparkle:nth-child(6) { top: 20%; left: 20%; animation-delay: 0s; }
+  .sparkle:nth-child(7) { top: 60%; left: 85%; animation-delay: 1.5s; }
+  .sparkle:nth-child(8) { top: 80%; left: 30%; animation-delay: 3s; }
+  .sparkle:nth-child(9) { top: 30%; left: 75%; animation-delay: 4.5s; }
+
+  @keyframes sparkleFloat {
+    0%, 100% { opacity: 0; transform: translateY(0) scale(0.6) rotate(0deg); }
+    50% { opacity: 0.9; transform: translateY(-14px) scale(1) rotate(90deg); }
+  }
+
+  .stage {
+    width: min(92vw, 460px);
+    height: min(85vh, 640px);
+    min-height: 480px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .card {
+    position: absolute;
+    inset: 0;
+    background: #FFF8F0;
+    border-radius: 28px;
+    box-shadow: 0 20px 60px rgba(180, 90, 60, 0.25);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 44px 34px;
+    cursor: pointer;
+    overflow: hidden;
+    opacity: 0;
+    transform: scale(0.88) translateY(26px) rotate(-2deg);
+    pointer-events: none;
+    z-index: 0;
+    transition: opacity 0.55s cubic-bezier(.22,1,.36,1), transform 0.55s cubic-bezier(.22,1,.36,1);
+  }
+
+  .card.final { cursor: default; }
+
+  /* subtle sheen sweep across the active card */
+  .card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, transparent 40%, rgba(255,255,255,0.35) 50%, transparent 60%);
+    transform: translateX(-120%);
+    pointer-events: none;
+  }
+
+  .cake-icon {
+    font-size: 64px;
+    margin-bottom: 18px;
+    display: inline-block;
+    animation: bob 2.4s ease-in-out infinite;
+  }
+
+  @keyframes bob {
+    0%, 100% { transform: translateY(0) rotate(-4deg); }
+    50% { transform: translateY(-10px) rotate(4deg); }
+  }
+
+  .card h1 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 30px;
+    line-height: 1.3;
+    margin-bottom: 12px;
+    background: linear-gradient(90deg, #C4472A, #E8845A, #C4472A);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shine 3s linear infinite;
+  }
+
+  @keyframes shine {
+    to { background-position: 200% center; }
+  }
+
+  .card .sub {
+    color: #A8664A;
+    font-size: 15px;
+    margin-bottom: 26px;
+  }
+
+  .tap-hint {
+    font-size: 13px;
+    color: #C98A6E;
+    letter-spacing: 0.5px;
+    animation: pulse 1.8s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 0.5; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.05); }
+  }
+
+  .card .emoji {
+    font-size: 48px;
+    margin-bottom: 20px;
+    display: inline-block;
+  }
+
+  /* each visible card gets its emoji a little pop-in wiggle, retriggered via animation on the checked rule */
+  .card .emoji { animation: none; }
+
+  .card .eyebrow {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: #E8A87C;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    font-weight: 600;
+  }
+
+  .card .message {
+    font-size: 19px;
+    line-height: 1.7;
+    color: #6B3F2E;
+    font-weight: 400;
+  }
+
+  .card .message b {
+    color: #C4472A;
+    font-weight: 600;
+  }
+
+  .progress {
+    position: absolute;
+    bottom: 26px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 7px;
+  }
+
+  .progress span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #F4C9B0;
+    transition: background 0.3s ease, transform 0.3s ease;
+  }
+
+  .progress span.on {
+    background: #E8845A;
+    transform: scale(1.25);
+  }
+
+  .card .next-hint {
+    position: absolute;
+    bottom: 46px;
+    font-size: 12px;
+    color: #D6A288;
+  }
+
+  .card.final {
+    background: linear-gradient(150deg, #FFD3B0, #F79489);
+  }
+  .card.final .message {
+    color: #6B2A1A;
+    font-size: 21px;
+    font-weight: 500;
+  }
+  .card.final .eyebrow { color: #8A3D28; }
+
+  /* confetti falling */
+  .confetti-piece {
+    position: absolute;
+    top: -30px;
+    width: 8px;
+    height: 14px;
+    opacity: 0.9;
+    animation: fall 3.2s linear infinite;
+  }
+  .confetti-piece:nth-child(1) { left: 5%;  background:#E8845A; animation-delay: 0s;   border-radius: 50%; }
+  .confetti-piece:nth-child(2) { left: 16%; background:#FFD3B0; animation-delay: 0.4s; }
+  .confetti-piece:nth-child(3) { left: 27%; background:#F79489; animation-delay: 0.9s; border-radius: 50%; }
+  .confetti-piece:nth-child(4) { left: 38%; background:#C4472A; animation-delay: 0.2s; }
+  .confetti-piece:nth-child(5) { left: 50%; background:#FFE8D6; animation-delay: 1.2s; border-radius: 50%; }
+  .confetti-piece:nth-child(6) { left: 61%; background:#E8845A; animation-delay: 0.6s; }
+  .confetti-piece:nth-child(7) { left: 72%; background:#FFD3B0; animation-delay: 1.5s; border-radius: 50%; }
+  .confetti-piece:nth-child(8) { left: 83%; background:#C4472A; animation-delay: 0.3s; }
+  .confetti-piece:nth-child(9) { left: 92%; background:#F79489; animation-delay: 1.8s; border-radius: 50%; }
+  .confetti-piece:nth-child(10){ left: 46%; background:#FFF3D6; animation-delay: 2.1s; }
+
+  @keyframes fall {
+    0%   { transform: translateY(-30px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(680px) rotate(360deg); opacity: 0.15; }
+  }
+
+  /* balloons rising in the final card */
+  .balloon {
+    position: absolute;
+    bottom: -60px;
+    font-size: 26px;
+    opacity: 0.9;
+    animation: rise 5s ease-in infinite;
+  }
+  .balloon:nth-child(11) { left: 12%; animation-delay: 0s; }
+  .balloon:nth-child(12) { left: 32%; animation-delay: 1.2s; font-size: 22px; }
+  .balloon:nth-child(13) { left: 60%; animation-delay: 2.4s; font-size: 30px; }
+  .balloon:nth-child(14) { left: 78%; animation-delay: 0.6s; font-size: 20px; }
+
+  @keyframes rise {
+    0%   { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
+    10%  { opacity: 0.9; }
+    50%  { transform: translateY(-260px) translateX(14px) rotate(6deg); }
+    100% { transform: translateY(-560px) translateX(-10px) rotate(-6deg); opacity: 0; }
+  }
+
+  /* ---- step logic + entrance animation (pure CSS, no JS needed) ---- */
+  #s0:checked ~ .stage .intro,
+  #s1:checked ~ .stage .wish1,
+  #s2:checked ~ .stage .wish2,
+  #s3:checked ~ .stage .wish3,
+  #s4:checked ~ .stage .wish4,
+  #s5:checked ~ .stage .wish5 {
+    opacity: 1;
+    transform: scale(1) translateY(0) rotate(0deg);
+    pointer-events: auto;
+    z-index: 5;
+  }
+
+  #s0:checked ~ .stage .intro::after,
+  #s1:checked ~ .stage .wish1::after,
+  #s2:checked ~ .stage .wish2::after,
+  #s3:checked ~ .stage .wish3::after,
+  #s4:checked ~ .stage .wish4::after,
+  #s5:checked ~ .stage .wish5::after {
+    animation: sheen 1s ease-out 0.15s 1;
+  }
+
+  #s0:checked ~ .stage .intro .cake-icon,
+  #s1:checked ~ .stage .wish1 .emoji,
+  #s2:checked ~ .stage .wish2 .emoji,
+  #s3:checked ~ .stage .wish3 .emoji,
+  #s4:checked ~ .stage .wish4 .emoji,
+  #s5:checked ~ .stage .wish5 .emoji {
+    animation: popIn 0.6s cubic-bezier(.34,1.56,.64,1) 0.1s both, bob 2.4s ease-in-out 0.7s infinite;
+  }
+
+  @keyframes popIn {
+    0%   { transform: scale(0) rotate(-20deg); opacity: 0; }
+    60%  { transform: scale(1.2) rotate(6deg); opacity: 1; }
+    100% { transform: scale(1) rotate(0deg); opacity: 1; }
+  }
+
+  @keyframes sheen {
+    from { transform: translateX(-120%); }
+    to   { transform: translateX(120%); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cake-icon, .tap-hint, .bg-shape, .confetti-piece, .balloon, .sparkle, body, .card h1, .card .emoji {
+      animation: none !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<input type="radio" name="step" id="s0" class="step-radio" checked>
+<input type="radio" name="step" id="s1" class="step-radio">
+<input type="radio" name="step" id="s2" class="step-radio">
+<input type="radio" name="step" id="s3" class="step-radio">
+<input type="radio" name="step" id="s4" class="step-radio">
+<input type="radio" name="step" id="s5" class="step-radio">
+
+<div class="bg-shape"></div>
+<div class="bg-shape"></div>
+<div class="bg-shape"></div>
+<div class="bg-shape"></div>
+<div class="bg-shape"></div>
+<div class="sparkle">✨</div>
+<div class="sparkle">⭐</div>
+<div class="sparkle">✨</div>
+<div class="sparkle">⭐</div>
+
+<div class="stage">
+
+  <label for="s1" class="card intro">
+    <div class="cake-icon">🎂</div>
+    <h1>สุขสันต์วันเกิด</h1>
+    <div class="sub">แตะที่นี่เพื่อเปิดคำอวยพร<br>ทีละหน้านะ</div>
+    <div class="tap-hint">แตะเพื่อเริ่ม</div>
+  </label>
+
+  <label for="s2" class="card wish1">
+    <div class="emoji">🎈</div>
+    <div class="eyebrow">ข้อความที่ 1</div>
+    <div class="message">สุขสันต์วันเกิดนะ! ขอให้ปีนี้เป็นปีที่เต็มไปด้วย<b>รอยยิ้ม ความสุข</b> และเรื่องดีๆ เข้ามาในชีวิตเยอะๆ เลย</div>
+    <div class="next-hint">แตะเพื่อดูข้อความถัดไป</div>
+    <div class="progress">
+      <span class="on"></span><span></span><span></span><span></span><span></span>
+    </div>
+  </label>
+
+  <label for="s3" class="card wish2">
+    <div class="emoji">🎁</div>
+    <div class="eyebrow">ข้อความที่ 2</div>
+    <div class="message">ขอบคุณที่เป็น<b>เพื่อนที่ดี</b>เสมอมา ขอให้วันนี้เป็นวันพิเศษ และขอให้ทุกความฝันของเธอเป็นจริงนะ</div>
+    <div class="next-hint">แตะเพื่อดูข้อความถัดไป</div>
+    <div class="progress">
+      <span class="on"></span><span class="on"></span><span></span><span></span><span></span>
+    </div>
+  </label>
+
+  <label for="s4" class="card wish3">
+    <div class="emoji">🌟</div>
+    <div class="eyebrow">ข้อความที่ 3</div>
+    <div class="message">อีกหนึ่งปีที่เติบโตขึ้น ขอให้<b>มีความสุข สุขภาพแข็งแรง</b> เรียนเก่ง และสนุกกับทุกๆ วันนะ</div>
+    <div class="next-hint">แตะเพื่อดูข้อความถัดไป</div>
+    <div class="progress">
+      <span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span>
+    </div>
+  </label>
+
+  <label for="s5" class="card wish4">
+    <div class="emoji">🎉</div>
+    <div class="eyebrow">ข้อความที่ 4</div>
+    <div class="message">Happy Birthday! ขอให้วันเกิดนี้เต็มไปด้วย<b>เสียงหัวเราะ</b>และคนที่รักอยู่รอบตัวเยอะๆ</div>
+    <div class="next-hint">แตะเพื่อดูข้อความถัดไป</div>
+    <div class="progress">
+      <span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span></span>
+    </div>
+  </label>
+
+  <div class="card wish5 final">
+    <span class="confetti-piece"></span><span class="confetti-piece"></span><span class="confetti-piece"></span><span class="confetti-piece"></span><span class="confetti-piece"></span>
+    <span class="confetti-piece"></span><span class="confetti-piece"></span><span class="confetti-piece"></span><span class="confetti-piece"></span><span class="confetti-piece"></span>
+    <span class="balloon">🎈</span><span class="balloon">🎈</span><span class="balloon">🎈</span><span class="balloon">🎈</span>
+    <div class="emoji">💛</div>
+    <div class="eyebrow">ข้อความสุดท้าย</div>
+    <div class="message">ขอให้ทุกวันของเธอมีความสุขเหมือนวันนี้นะ<br><b>สุขสันต์วันเกิดอีกครั้ง!</b> 🎂</div>
+    <div class="progress">
+      <span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
